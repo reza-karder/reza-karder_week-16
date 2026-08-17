@@ -3,8 +3,8 @@ import CITIES from './cities.js'
 import { useState } from 'react'
 
 function findMatchingCities(query) {
-	const normalizedQuery = query.toLowerCase().trim() || null
-	return CITIES.filter((city) => city.toLowerCase().startsWith(normalizedQuery))
+	const normalizedQuery = query || null
+	return CITIES.filter((city) => city.startsWith(normalizedQuery))
 }
 
 function App() {
@@ -13,7 +13,6 @@ function App() {
 
 	const matchingCities = findMatchingCities(query)
 	const activeCity = matchingCities[activeCityIndex]
-	const inlineSuggestText = query + (activeCity?.slice(query.trim().length) || '')
 	const isDropDownOpen = query.trim() !== activeCity && matchingCities.length > 0
 
 	const handleKeyDown = (event) => {
@@ -44,7 +43,7 @@ function App() {
 	}
 
 	const handleChange = (event) => {
-		setQuery(event.target.value)
+		setQuery(event.target.value.trimStart())
 		setActiveCityIndex(0)
 	}
 
@@ -57,7 +56,7 @@ function App() {
 		<div className={styles.container}>
 			<div className={styles.input_group}>
 				<div className={styles.input_wrapper}>
-					{query.trim() && <p className={styles.inline_suggest}>{inlineSuggestText}</p>}
+					{query.trim() && <p className={styles.inline_suggest}>{activeCity}</p>}
 					<input
 						type="text"
 						className={styles.input}
